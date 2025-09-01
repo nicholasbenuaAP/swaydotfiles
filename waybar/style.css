@@ -1,0 +1,211 @@
+@import "colors.css";
+
+* {
+  /* Base styling for all modules */
+  border: 0;
+  color: @foreground;
+  border-radius: 0;
+  font-family: "Iosevka Nerd Font";
+  font-weight: bold;
+  font-size: 14px;
+  min-height: 0;
+}
+
+window#waybar {
+  background-color: @background;
+  color: @foreground;
+}
+
+/* Common module styling with border-bottom */
+#mode,
+#mpd,
+#custom-weather,
+#custom-playerctl,
+#clock,
+#cpu,
+#memory,
+#temperature,
+#battery,
+#network,
+#pulseaudio,
+#backlight,
+#disk,
+#custom-uptime,
+#custom-updates,
+#custom-quote,
+#custom-nightlight,
+#tray {
+  padding: 0 10px;
+  margin: 0 5px;
+  /* border-bottom: 2px solid; */
+  background-color: transparent;
+}
+
+#idle_inhibitor,
+#custom-notifications {
+  padding: 0 10px;
+  margin: 0 5px;
+  /* border-bottom: 2px solid transparent; */
+  background-color: transparent;
+}
+
+/* Workspaces styling */
+#workspaces button {
+  padding: 0 1px;
+  background-color: transparent;
+  color: @workspaces-color;
+  margin: 0;
+}
+
+#workspaces button:hover {
+  background: @background-light;
+  box-shadow: inherit;
+}
+
+#workspaces button.focused {
+  box-shadow: inset 0 -2px @workspaces-focused-fg;
+  color: @workspaces-focused-fg;
+  font-weight: 900;
+}
+
+#workspaces button.urgent {
+  background-color: @workspaces-urgent-bg;
+  color: @workspaces-urgent-fg;
+}
+
+#mpd.disconnected,
+#mpd.stopped {
+  color: @foreground;
+}
+#mpd {
+  color: @mpd-color;
+}
+
+#custom-playerctl {
+  color: @playerctl-color;
+}
+
+#custom-playerctl.Playing {
+  color: @cyan;
+}
+
+#custom-playerctl.Paused {
+  color: @orange;
+}
+
+#idle_inhibitor {
+  color: @idle-inhibitor-color;
+}
+
+#idle_inhibitor.activated {
+  color: @idle-inhibitor-active-color;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: @battery-charging-color;
+}
+
+#network.disconnected {
+  color: @network-disconnected-color;
+}
+
+#pulseaudio.muted {
+  color: @pulseaudio-muted-color;
+}
+
+#tray {
+  background-color: transparent;
+  padding: 0 10px;
+  margin: 0 2px;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  color: @red;
+}
+
+/* #battery.warning:not(.charging) {
+  color: @battery-warning-color;
+}
+
+#battery.critical:not(.charging) {
+  color: @battery-critical-color;
+} */
+
+/* 
+#mode {
+  color: @mode-color;
+}
+  
+#custom-weather {
+  color: @weather-color;
+}
+
+#custom-nightlight.activated {
+  color: @backlight-color;
+}
+
+#custom-nightlight.deactivated {
+  color: @backlight-color;
+}
+
+#custom-notifications {
+  color: @foreground;
+}
+
+#clock {
+  color: @clock-color;
+}
+
+#cpu {
+  color: @cpu-color;
+}
+
+#memory {
+  color: @memory-color;
+}
+
+#temperature {
+  color: @temperature-color;
+}
+
+#temperature.critical {
+  color: @temperature-critical-color;
+}
+
+#network {
+  color: @network-color;
+}
+
+#battery {
+  color: @battery-color;
+}
+
+#pulseaudio {
+  color: @pulseaudio-color;
+}
+
+#backlight {
+  color: @backlight-color;
+}
+
+#disk {
+  color: @disk-color;
+}
+
+#custom-uptime {
+  color: @uptime-color;
+}
+
+#custom-updates {
+  color: @updates-color;
+}
+
+#custom-quote {
+  color: @quote-color;
+} */

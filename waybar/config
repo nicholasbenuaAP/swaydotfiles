@@ -1,0 +1,29 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 35,
+  "spacing": 1,
+  "margin": 10,
+  "modules-left": [
+    "sway/workspaces",
+    "sway/mode",
+    "idle_inhibitor",
+    "custom/playerctl"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "pulseaudio",
+    "backlight",
+    "custom/nightlight",
+    "network",
+    "battery",
+    "custom/updates",
+    "tray",
+    "custom/notifications"
+  ],
+  "include": [
+    "~/.config/waybar/modules.json"
+  ]
+}

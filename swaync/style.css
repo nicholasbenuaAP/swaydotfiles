@@ -1,0 +1,70 @@
+/* ===== Gruvbox for SwayNotificationCenter ===== */
+* {
+  /* base text */
+  color: #ebdbb2;
+  font-family: Iosevka Nerd Font;
+  font-size: 14px;
+}
+
+/* Popup notification window */
+.notification-row {
+  margin: 10px 4px;
+}
+.notification {
+  background: #282828;
+  border: 1px solid #504945;
+  border-radius: 5px;
+  padding: 10px;
+}
+.notification.low {
+  opacity: 0.95;
+}
+.notification.critical {
+  border-color: #fb4934;
+}
+
+/* Title + body */
+.summary {
+  font-weight: 700;
+  color: #fabd2f;
+}
+.body {
+  color: #ebdbb2;
+}
+
+/* Close button */
+.close-button {
+  background: transparent;
+  border: none;
+}
+.close-button:hover {
+  background: #504945;
+  border-radius: 6px;
+}
+
+/* Control center panel */
+.control-center {
+  background: #282828;
+  border: 1px solid #504945;
+  border-radius: 10px;
+  padding: 8px;
+  min-width: 250px;
+  min-height: 80px;
+}
+.widget-title {
+  color: #fabd2f;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* Buttons (e.g., Clear All) */
+button {
+  background: #458588;
+  color: #fbf1c7;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 4px;
+}
+button:hover {
+  background: #689d6a;
+}
