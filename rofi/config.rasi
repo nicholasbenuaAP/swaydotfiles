@@ -72,4 +72,6 @@ configuration {
 
 //@theme "/home/svnetr/.config/rofi/themes/sway-alt.rasi"
 
-@theme "/home/svnetr/.config/rofi/themes/sway-alt.rasi"
+//@theme "/home/svnetr/.config/rofi/themes/sway-alt.rasi"
+
+@theme "/usr/share/rofi/themes/gruvbox-dark-soft.rasi"

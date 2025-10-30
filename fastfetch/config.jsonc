@@ -28,8 +28,9 @@
     },
     {
       "type": "custom",
-      "format": "~~~~~~~~~~~~~~"
+      "format": "~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~"
     },
+    "break",
     {
       "type": "os",
       "key": " ",
@@ -51,6 +52,21 @@
       "keyColor": "33"
     },
     {
+      "type": "display",
+      "key": "󱡶 ",
+      "keyColor": "33"
+    },
+    {
+      "type": "cpu",
+      "key": " ",
+      "keyColor": "33"
+    },
+    {
+      "type": "gpu",
+      "key": "󰢮 ",
+      "keyColor": "33"
+    },
+    {
       "type": "terminal",
       "key": " ",
       "keyColor": "33"
@@ -58,6 +74,16 @@
     {
       "type": "wm",
       "key": " ",
+      "keyColor": "33"
+    },
+    {
+      "type": "theme",
+      "key": " ",
+      "keyColor": "33"
+    },
+    {
+      "type": "icons",
+      "key": " ",
       "keyColor": "33"
     },
     {
@@ -76,6 +102,7 @@
       "paddingLeft": 3,
       "symbol": "circle"
     },
+
     "break",
     "break"
   ]

@@ -25,7 +25,7 @@ set $menu rofi -show drun
 set $file-manager thunar
 
 # Browser
-set $web-browser brave-browser
+set $web-browser zen-browser
 
 # IDE
 set $editor code 
@@ -34,13 +34,15 @@ set $editor code
 # Autostart Exec shit
 #
     #Browser
-    exec --no-startup-id brave-browser
+    # exec --no-startup-id brave-browser
 
     #KWallet Password Manager 
     # Start gnome-keyring-daemon
     exec --no-startup-id /usr/bin/gnome-keyring-daemon --start --components=secrets,pkcs11,ssh,gpg
 
-
+    # AB Download Manager
+    exec /home/svnetr/.local/ABDownloadManager/bin/ABDownloadManager --minimized
+    
     #Polkit 
     exec /usr/bin/lxpolkit
 
@@ -57,14 +59,18 @@ set $editor code
     # Waybar
     # exec waybar
 
-## Autostart Applications
-exec swaymsg "workspace 1; exec brave-browser"
-exec swaymsg "workspace 2; exec kitty"
-exec swaymsg "workspace 3; exec thunar"
+# ## Autostart Applications
+exec swaymsg "workspace 1; exec zen-browser"
+# exec swaymsg "workspace 2; exec kitty"
+# exec swaymsg "workspace 3; exec thunar"
 
 ### Window Rules
 for_window [app_id="yad"] floating enable
 for_window [app_id="org.pulseaudio.pavucontrol"] floating enable, move position center, resize set 600 400
+for_window [app_id="thunar"] floating enable, move position center, resize set 1020 768
+# Aktifkan idle inhibitor otomatis saat fullscreen
+for_window [app_id=".*"] inhibit_idle fullscreen
+
 
 ### Output configuration
 #
@@ -72,7 +78,7 @@ for_window [app_id="org.pulseaudio.pavucontrol"] floating enable, move position 
 output * bg ~/Wallpapers/nijikaryo169.jpg fill
 # Example configuration:
 #
-   output HDMI-A-1 resolution 1920x1080 position 1920,0
+    output HDMI-A-1 resolution 1920x1080 position 1920,0
 #
 # You can get the names of your outputs by running: swaymsg -t get_outputs
 
@@ -112,9 +118,10 @@ exec_always --no-startup-id swayidle -w \
         --indicator-radius 100 \
         --indicator-thickness 10 \
         --font "Iosevka"' \
-    timeout 600 'swaymsg output "*" power off' \
-    resume 'swaymsg output "*" power on' \
+    timeout 600 'swaymsg output "*" dpms off' \
+    resume 'swaymsg output "*" dpms on' \
     before-sleep 'swaylock -f -c 000000'
+
 
 # Lock screen
 set $lock 'swaylock \
@@ -158,25 +165,25 @@ input "1267:12410:ELAN1203:00_04F3:307A_Touchpad" {
 
 ## Themes
 
-# QT
-set $qt_theme qt5ct
+# # QT
+# set $qt_theme qt5ct
 
-exec_always {   
-    export QT_QPA_PLATFORMTHEME=qt5ct
-    export QT_STYLE_OVERRIDE=Gruvbox
-}
+# exec_always {   
+#     export QT_QPA_PLATFORMTHEME=qt5ct
+#     export QT_STYLE_OVERRIDE=Gruvbox
+# }
 
-# GTK Themes
-set $gnome-schema org.gnome.desktop.interface
+# # GTK Themes
+# set $gnome-schema org.gnome.desktop.interface
 
-seat seat0 xcursor_theme breeze-dark 24
-exec_always {
-    gsettings set $gnome-schema gtk-theme 'Gruvbox-Dark'
-    gsettings set $gnome-schema icon-theme 'Gruvbox-Plus-Dark'
-    gsettings set $gnome-schema cursor-theme 'breeze-dark'
-    gsettings set $gnome-schema cursor-size '24'
-    gsettings set $gnome-schema font-name 'Iosevka'
-}
+# seat seat0 xcursor_theme breeze-dark 24
+# exec_always {
+#     gsettings set $gnome-schema gtk-theme 'Gruvbox-Dark'
+#     gsettings set $gnome-schema icon-theme 'Gruvbox-Plus-Dark'
+#     gsettings set $gnome-schema cursor-theme 'breeze-dark'
+#     gsettings set $gnome-schema cursor-size '24'
+#     gsettings set $gnome-schema font-name 'Iosevka'
+# }
 
 # Gruvbox palette
 set $bg0    #282828
@@ -202,7 +209,7 @@ client.unfocused $bg0 $bg1 $gray $bg0 $bg1
 client.urgent $yellow $bg1 $fg $yellow $yellow
 
 # Borders and Gaps.
-gaps inner 10
+gaps inner 5
 gaps outer 5
 default_border pixel 1
 titlebar_separator enable
@@ -212,7 +219,7 @@ titlebar_border_thickness 1
 ### Appearance
 # Window Corner Radius In Px
 smart_corner_radius enable
-corner_radius 4
+corner_radius 5
 
 # Blur
 blur enable
@@ -360,11 +367,11 @@ dim_inactive_colors.unfocused #2828284d
     # You can send windows there and get them back later.
 
     # Move the currently focused window to the scratchpad
-    bindsym $mod+Shift+minus move scratchpad
+    bindsym Alt+Shift+Tab move scratchpad
 
     # Show the next scratchpad window or hide the focused scratchpad window.
     # If there are multiple scratchpad windows, this command cycles through them.
-    bindsym $mod+minus scratchpad show
+    bindsym Alt+Tab scratchpad show
 
 #
 # Resizing containers:

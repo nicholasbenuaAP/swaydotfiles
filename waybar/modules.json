@@ -48,7 +48,7 @@
     "tooltip": true
   },
   "clock": {
-    "format": "{:%d %b 󰥔  %H:%M}",
+    "format": "{:%d %b %Y 󰥔  %H:%M}",
     "format-alt": "󰃮 {:%Y-%m-%d}",
     "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
     "calendar": {
@@ -89,8 +89,7 @@
     "format-charging": "󰂄 {capacity}%",
     "format-plugged": "󰚥 {capacity}%",
     "format-alt": "{icon} {time}",
-    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
-    "on-click": "rog-control-center"
+    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
   },
   "network": {
     "format-wifi": "󰖩 {essid} ({signalStrength}%)",
@@ -126,7 +125,7 @@
     "on-scroll-down": "brightnessctl set 5%-"
   },
   "tray": {
-    "icon-size": 18,
+    "icon-size": 15,
     "spacing": 5
   }
 }
